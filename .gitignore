@@ -1,0 +1,19 @@
+# Never commit secrets, tokens, or mail.
+.env
+.env.*
+*.pem
+*.key
+client_secret*.json
+credentials*.json
+tokens*.json
+accounts.json
+config.json
+*.log
+node_modules/
+ui/react/
+.DS_Store
+src-tauri/target
+src-tauri/gen/
+src-tauri/icons/android/
+src-tauri/icons/ios/
+src-tauri/app-icon.png

@@ -1,0 +1,40 @@
+name: Bug report
+description: Describe something that did not work as expected.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Use only made-up data. Leave out addresses, credentials, pairing codes, cookies, private paths and real mail. Report security problems privately under **Security → Advisories**.
+  - type: input
+    id: version
+    attributes:
+      label: Mailview version or commit
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and version
+      description: For a phone or browser, include the browser and host operating system too.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Give numbered steps. Say whether it happens in the demo.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Use the demo for any screenshots.
+    validations:
+      required: true

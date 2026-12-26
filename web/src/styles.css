@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* The stylesheet is mounted only inside the composer and screen shadow roots.
+   Resolve colors on each element so changes in Settings flow through immediately. */
+@theme inline {
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-card: var(--bg);
+  --color-popover: var(--raised);
+  --color-popover-foreground: var(--fg);
+  --color-overlay: var(--scrim);
+  --color-muted: var(--hover);
+  --color-muted-foreground: var(--muted-fg);
+  --color-accent: var(--hover);
+  --color-accent-foreground: var(--fg);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+  --color-link-soft: var(--selected);
+  --color-destructive: var(--danger);
+  --color-primary: var(--red);
+  --color-primary-foreground: var(--on-red);
+}
+
+/* Undo Preflight's host font so the slotted message body inherits the mail window's. */
+:host {
+  font-family: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+/* Keep Mailview's square controls and focus indicators above the utility layer. */
+* { border-radius: 0; }
+:is(button, input, select):focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+[data-slot="dialog-content"], [data-slot="popover-content"], [data-slot="menu-content"] {
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+[data-slot="dialog-title"] { text-indent: 1rem; line-height: 1.5; }
+[data-slot="dialog-close"] { top: 0; }
+[data-slot="dialog-content"] input:focus-visible { outline: 0; border-bottom: 2px solid var(--ring); }
+kbd { font: 11px/1 var(--mono); font-variant-numeric: tabular-nums; border: 1px solid var(--border); }
+
+.grammar-menu { gap: 0; padding: 5px; max-height: var(--available-height); overflow-y: auto; overflow-wrap: anywhere; }
+.grammar-caption { padding: 5px 9px 8px; margin-bottom: 5px; border-bottom: 1px solid var(--border); }
+.grammar-caption strong { font-size: 12px; font-weight: 600; color: var(--muted-fg); }
+.grammar-menu .menu-item:nth-last-child(2):not(:first-child) { margin-top: 5px; border-top: 1px solid var(--border); }
+
+/* app.css supplies buttons, chips, fields and menu rows within the shadow boundary. */
+#mv-composer-root { display: flex; flex: 1; max-width: 760px; min-width: 0; min-height: 0; margin-inline: auto; container: writing / inline-size; }
+#mv-composer { display: flex; flex-direction: column; min-width: 0; width: 100%; font: 14px/1.5 var(--sans); }
+#mv-composer [hidden] { display: none; }
+#mv-composer svg { stroke-width: 1.75; }
+.compose-head, .compose-heading { display: flex; align-items: center; min-width: 0; gap: 4px; }
+.compose-head { min-height: 52px; border-bottom: 1px solid var(--border); flex: none; }
+.compose-heading { flex: 1; gap: 12px; justify-content: space-between; }
+.compose-heading h2, .compose-summary span, .compose-files bdi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.compose-heading h2 { font-size: 16px; font-weight: 600; }
+.draft-status { display: inline-flex; flex: none; align-items: center; color: var(--muted-fg); font-size: 13px; font-variant-numeric: tabular-nums; }
+.draft-status span { color: var(--danger); }
+.draft-status .btn { text-decoration: underline; }
+.compose-workspace { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.compose-fields { flex: none; max-height: max(40px, 70%); overflow: auto; overscroll-behavior: contain; }
+.compose-field { display: flex; position: relative; align-items: center; min-height: 40px; border-bottom: 1px solid var(--border); }
+.compose-field label { width: 64px; flex: none; color: var(--muted-fg); font-size: 13px; }
+.compose-field :is(input, select) { flex: 1; min-width: 0; height: 36px; padding: 0; color: var(--fg); background: none; border: 0; outline: none; text-overflow: ellipsis; }
+.compose-field:focus-within { box-shadow: inset 0 -2px var(--ring); }
+.compose-field:focus-within label { color: var(--fg); }
+.account-mark { flex: none; width: 8px; height: 8px; margin-right: 8px; }
+.compose-from { color: var(--muted-fg); font-size: 13px; }
+.compose-from bdi { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#cFrom { position: absolute; inset: 0; height: 100%; width: 100%; opacity: 0; }
+#cFrom + svg { pointer-events: none; margin-inline: 8px; }
+#cCopies { color: var(--muted-fg); }
+#cCopies:hover { color: var(--fg); }
+.compose-summary.btn { width: 100%; justify-content: space-between; height: 40px; border-bottom-color: var(--border); padding: 0 8px 0 0; font-weight: 400; }
+.compose-summary svg { color: var(--muted-fg); }
+
+/* Keep quoted context out of the editable and the sent HTML. */
+.compose-page { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; scroll-padding-bottom: 48px; padding: 16px 0 20px; cursor: text; }
+.compose-page:focus-within { box-shadow: inset 0 1px var(--input); }
+.compose-signature { color: var(--muted-fg); overflow-wrap: anywhere; margin-top: 20px; font-size: 15px; line-height: 1.6; user-select: text; -webkit-user-select: text; }
+.compose-signature a { color: inherit; }
+.compose-signature :is(b, strong) { font-weight: 600; }
+.compose-quote { margin-top: 12px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted-fg); }
+.compose-files { flex: 0 1 auto; min-height: 0; max-height: 25%; overflow: auto; padding-bottom: 8px; }
+#cFileList { align-items: center; }
+#mv-composer .chip { max-width: 100%; padding-right: 0; gap: 6px; font-size: 13px; }
+.compose-files .hint { white-space: nowrap; }
+.compose-files svg, .compose-reminder svg { color: var(--muted-fg); }
+.compose-files .chip button:hover svg, .compose-reminder button:hover svg, #cCancel:hover { color: var(--danger); }
+.compose-reminder { align-self: flex-start; margin-bottom: 4px; }
+#cDrop { display: none; }
+:host(.drop) #cDrop { position: absolute; inset: 8px; z-index: 2; display: flex; align-items: center; justify-content: center;
+  gap: 8px; font-size: 16px; font-weight: 600; border: 2px dashed var(--input); background: var(--raised); pointer-events: none; }
+
+.compose-foot { flex: none; display: flex; flex-direction: column; padding: 12px 0; border-top: 1px solid var(--border); }
+#cLinkBox { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+#cLinkInput { min-width: 0; }
+.compose-actions, .send-pair, #cTools { display: flex; align-items: center; }
+.compose-actions { flex-wrap: wrap; gap: 4px; }
+#cCancel { margin-left: auto; }
+.send-pair { margin-right: 8px; }
+.send-pair #cSendOptions { border-left: 1px solid color-mix(in srgb, var(--on-red) 45%, var(--red)); }
+.send-pair #cSendOptions[aria-expanded="true"] { background: var(--red-hover); }
+#cSend:focus-visible, .send-pair button:focus-visible { outline-color: var(--on-red); outline-offset: -4px; }
+#cFormat { display: none; }
+#cTools { padding-left: 8px; margin-left: 4px; border-left: 1px solid var(--border); }
+/* em units in container queries use the container's type size, not the viewport. */
+#mv-composer-root { font-size: 14px; }
+@media (pointer: coarse) { #mv-composer-root { font-size: 18px; } }
+@container writing (width < 35em) {
+  #cFormat { display: inline-flex; order: 1; }
+  #cCancel { order: 2; }
+  #cTools { display: none; order: -1; flex: 1 0 100%; min-width: 0; padding: 0; margin: 0; border: 0; overflow-x: auto; }
+  #cTools.shown { display: flex; }
+}
+@container writing (width < 305px) {
+  #cSend .kbd { display: none; }
+  .send-pair { margin-right: 0; }
+  .compose-actions { gap: 0; }
+}
+
+@media (min-width: 761px) {
+  :host(.compact-reply) :is(.compose-workspace, .compose-page) { flex-basis: auto; }
+  :host(.compact-reply) .compose-from { min-height: 32px; }
+  :host(.compact-reply) .compose-page { padding-block: 12px; }
+}
+@media (pointer: coarse), (max-width: 760px) {
+  input, select, textarea { font-size: 16px !important; }
+  #mv-composer :is(button, input, select) { min-height: 44px; }
+  #mv-composer button { min-width: 44px; }
+  #mv-composer .icon-btn { width: 44px; }
+  .compose-field, .compose-summary.btn { min-height: 48px; }
+}
+@media (max-width: 760px) {
+  .compose-head { padding-block: 4px; gap: 8px; }
+  .compose-heading { flex-direction: column; align-items: flex-start; gap: 0; }
+  .compose-heading h2 { max-width: 100%; }
+  .draft-status { line-height: 1.25; font-size: 12px; }
+  .draft-status .btn { font-size: 14px; }
+  #cClose { margin-left: -8px; }
+  #cSend { height: 48px; font-size: 16px; min-width: 80px; margin-left: auto; }
+  #cRecipientHint { position: absolute; left: 64px; pointer-events: none; }
+  /* At keyboard height, scroll addresses away instead of compressing the editor into a line. */
+  .compose-workspace { overflow-y: auto; overscroll-behavior: contain; scroll-padding-bottom: 48px; }
+  .compose-fields { display: contents; }
+  .compose-workspace:has(.compose-from:not([hidden])) { scroll-padding-top: 48px; }
+  .compose-from { position: sticky; top: 0; z-index: 1; flex: none; background: var(--raised); }
+  #cAddresses, .compose-summary { flex: none; }
+  .compose-page { flex: 1 0 auto; overflow: visible; padding-block: 12px; min-height: 96px; }
+  .compose-signature { font-size: 16px; }
+  .compose-files { max-height: clamp(96px, 100% - 248px, 336px); padding: 0; display: flex; flex-direction: column; }
+  #cFilesToggle { width: 100%; font-size: 14px; padding-inline: 0; height: 48px; border-top-color: var(--border); }
+  #cFilesToggle svg:last-child { margin-inline: auto 8px; }
+  #cFilesToggle[aria-expanded="true"] svg:last-child { transform: rotate(180deg); }
+  #cFileList { overflow: auto; gap: 0; overscroll-behavior: contain; }
+  #mv-composer #cFileList .chip { width: 100%; min-height: 48px; border-width: 1px 0 0; padding: 0; }
+  #cFileList bdi { flex: 1; white-space: normal; overflow-wrap: anywhere; }
+  .compose-foot { padding: 1px 0 2px; }
+  .compose-actions { gap: 0; }
+  #mv-composer .foot-tool { flex-direction: column; width: min(20%, 72px); height: 48px; font-size: 12px; font-weight: 600; gap: 1px; }
+  .compose-actions .icon-btn svg { width: 22px; height: 22px; }
+  #cFormat { display: inline-flex; order: 0; }
+  #cTools { display: none; padding: 0; margin: 0; border: 0; order: -1; flex: 1 0 100%; min-width: 0; overflow-x: auto; }
+  #cTools.shown { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,26 @@
+name: Idea
+description: Suggest a change to Mailview.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use made-up data and demo screenshots only. Report security problems privately under **Security → Advisories**.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the task, the device and where you get stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would help?
+      description: Give an example of the result you want.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do today?
+      description: Mention any workarounds or alternatives you tried.

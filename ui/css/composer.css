@@ -1,0 +1,63 @@
+/* The editor remains in the document for WebKit selection. Its scrollport, signature and
+   controls live in the shadow root. Full-pane drafts preserve the underlying conversation. */
+.viewer:has(> .composer:not([hidden])) > #phoneBar,
+.viewer:has(> .composer:not([hidden], .compact-reply)) > #readerBar { display: none; }
+.viewer:has(> .composer:not([hidden], .compact-reply)) > #thread {
+  display: block; position: absolute; inset: 48px 0 0; visibility: hidden; pointer-events: none;
+}
+.composer { position: relative; display: flex; flex: 1; min-height: 0; min-width: 0; padding-inline: 32px;
+  background: var(--raised); overflow: hidden; overscroll-behavior: contain; }
+@media (min-width: 761px) {
+  body:has(#composer:not([hidden])) { --toast-bottom: calc(var(--compose-tools, 56px) + 12px); }
+  .composer.compact-reply { flex: none; min-height: min(280px, 60%); max-height: 60%; border-top: 1px solid var(--edge); }
+}
+@media (max-width: 760px) {
+  .viewer:has(> .composer:not([hidden])) > #readerBar { display: none; }
+  .viewer:has(> .composer:not([hidden])) > #thread {
+    display: block; position: absolute; inset: 48px 0 0; visibility: hidden; pointer-events: none;
+  }
+  body { --compose-foot: calc(var(--compose-tools, 52px) + env(safe-area-inset-bottom)); }
+  body.kb { --compose-foot: var(--compose-tools, 52px); }
+  .composer { padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+    padding-bottom: env(safe-area-inset-bottom); }
+  body.kb .composer { padding-bottom: 0; }
+}
+.c-body { position: relative; min-height: 1.6em; overflow-wrap: anywhere; font: 15px/1.6 var(--sans); color: var(--fg);
+  outline: none; user-select: text; -webkit-user-select: text; cursor: text; caret-color: var(--ring); }
+.c-body:empty::before, .c-body.empty-line::before { content: attr(data-ph); color: var(--muted-fg); pointer-events: none; position: absolute; }
+.c-body blockquote { margin: 0 0 0 .8ex; border-left: 2px solid var(--border); padding-left: 1ex; color: var(--muted-fg); }
+.c-body a { color: var(--link); }
+.c-body ul, .c-body ol { margin: 4px 0; padding-left: 24px; }
+.c-body h1, .c-body h2, .c-body h3, .c-body h4 { margin: 10px 0 4px; line-height: 1.25; }
+.c-body code, .c-body pre { font-family: var(--mono); font-size: 12.5px; background: var(--hover) !important; color: inherit; }
+.c-body pre { padding: 8px 10px; white-space: pre-wrap; }
+.c-body hr { border: 0; border-top: 1px solid var(--border); }
+/* These do not change the DOM, so the sent HTML is unchanged. */
+::highlight(mv-spell) { text-decoration: underline wavy var(--danger) 1px; }
+::highlight(mv-grammar) { text-decoration: underline wavy var(--link) 1px; }
+
+.draft-writer, .agent-note { font: 13px/1.4 var(--sans); color: var(--muted-fg); }
+.agent-note { flex: none; padding-block: 12px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere;
+  user-select: text; -webkit-user-select: text; }
+.agent-note strong, .agent-check { color: var(--fg); font-weight: 600; }
+.agent-check { margin-top: 4px; }
+.agent-check bdi { font-weight: 400; }
+#agentOffer { bottom: calc(var(--toast-bottom, 16px) + var(--compose-tools, 0px) + env(safe-area-inset-bottom)); }
+#toast:not([hidden]) + #agentOffer { bottom: auto; top: calc(16px + env(safe-area-inset-top)); }
+@media (max-width: 760px) {
+  .agent-note { font-size: 14px; }
+}
+
+/* Autocomplete stays anchored to the active field, including above a raised keyboard. */
+#suggest { position: fixed; z-index: 91; max-width: none; min-width: 0; margin: 0; overscroll-behavior: contain; }
+#suggest.above { transform: translateY(-100%); animation: none; }
+#suggest li { height: 36px; min-height: 36px; gap: 12px; padding: 0 9px; white-space: nowrap; }
+#suggest li[aria-selected="true"] { background: var(--selected); }
+#suggest :is(strong, span) { overflow: hidden; text-overflow: ellipsis; }
+#suggest strong { font-weight: 600; }
+#suggest span { color: var(--muted-fg); font-size: 13px; }
+#suggest mark { color: var(--fg); background: none; text-decoration: underline; text-underline-offset: 2px; }
+@media (pointer: coarse), (max-width: 760px) {
+  #suggest li { height: 48px; min-height: 48px; }
+  #suggest strong { font-size: 15px; }
+}

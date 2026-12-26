@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Mailview</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mailview">
+<meta name="theme-color" content="#1E1D1B">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="css/welcome.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/list.css">
+<link rel="stylesheet" href="css/thread.css">
+<link rel="stylesheet" href="css/composer.css">
+<link rel="stylesheet" href="css/settings.css">
+<link rel="stylesheet" href="css/overlays.css">
+<link rel="stylesheet" href="css/calendar.css">
+<link rel="stylesheet" href="css/chats.css">
+<link rel="stylesheet" href="css/panels.css">
+<link rel="stylesheet" href="css/sorter.css">
+<script src="remote.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+    <symbol id="i-panel-left" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></symbol>
+    <symbol id="i-side-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3Z"/></symbol>
+    <symbol id="i-wait" viewBox="0 0 24 24"><path d="M6 2h12M6 22h12M7 2v4a5 5 0 0 0 10 0V2M7 22v-4a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-clip2" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-draft" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></symbol>
+    <symbol id="i-done" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-all" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-later" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.2-8.56"/><path d="M22 2 11 13"/><path d="m22 2-4 1 3 3z"/><polyline points="12 7 12 12 15 13.5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.9 4.2A9.6 9.6 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.4-1.6M14.1 14.1a3 3 0 0 1-4.2-4.2M2 2l20 20"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-set-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-set-device" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-set-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+    <symbol id="i-toast-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></symbol>
+    <symbol id="i-agenda" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4m8-4v4M3 10h18M7 14h10M7 18h7"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><path d="M10 14 21 3"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-sorter" viewBox="0 0 24 24"><path d="M3 6h9M3 12h7M3 18h11"/><path d="M18 3l1.1 2.9L22 7l-2.9 1.1L18 11l-1.1-2.9L14 7l2.9-1.1z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/><path d="M22 8c0-2.3-.8-4.3-2-6"/></symbol>
+    <symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-ps-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M16 8V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/></symbol>
+    <symbol id="i-chat-filter" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></symbol>
+    <symbol id="i-chat-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 6.74 3.03L21 8m0-5v5h-5m5 4a9 9 0 0 1-9 9 9 9 0 0 1-6.74-3.03L3 16m0 5v-5h5"/></symbol>
+    <symbol id="i-chat-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chat-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 4 3 11l7 7M3 11h10a8 8 0 0 1 8 8"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3M12 9v4m0 4h.01"/></symbol>
+    <symbol id="i-reply-all" viewBox="0 0 24 24"><path d="m7 17-5-5 5-5m5 10-5-5 5-5m10 11v-2a4 4 0 0 0-4-4H7"/></symbol>
+    <symbol id="i-forward" viewBox="0 0 24 24"><path d="m15 17 5-5-5-5M4 18v-2a4 4 0 0 1 4-4h12"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/></symbol>
+    <symbol id="i-mail-open" viewBox="0 0 24 24"><path d="m22 9-10 6L2 9m20 0v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9l10-7Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 9h2m-2 4h8m-8 4h8"/></symbol>
+    <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4 6 9H2v6h4l5 5ZM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m5 5 14 14"/></symbol>
+    <symbol id="i-mail-minus" viewBox="0 0 24 24"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8M22 7l-10 6L2 7m14 12h6"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" role="main">
+  <h1 class="vh" id="appName">Mailview</h1>
+  <div id="psScrim" class="panel-scrim" hidden></div>
+  <aside id="person" class="person" hidden aria-labelledby="psName">
+    <header class="panel-head sheet-head">
+      <span id="psName" class="panel-title" dir="auto">Person</span>
+      <button class="icon-btn" id="psClose" type="button" aria-label="Close" data-tip="Close" data-key="Esc"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </header>
+    <div id="psBody" class="panel-scroll"></div>
+  </aside>
+  <section id="chats" class="chats" hidden aria-label="Chats">
+    <div id="chatBody" class="chat-body">
+      <div class="chat-index">
+        <header class="chats-head">
+          <div class="chat-tools">
+            <h2>Chats</h2>
+            <button id="chatRefresh" class="icon-btn" type="button" aria-label="Refresh chats" data-tip="Refresh chats"><svg aria-hidden="true"><use href="#i-chat-refresh"/></svg></button>
+            <button id="chatFilters" class="icon-btn" type="button" aria-label="Filter chats" aria-haspopup="menu" aria-expanded="false" data-tip="Filter chats"><svg aria-hidden="true"><use href="#i-chat-filter"/></svg></button>
+            <button id="chatNew" class="icon-btn" type="button" aria-label="New chat" data-tip="New chat" data-key="c"><svg aria-hidden="true"><use href="#i-pen"/></svg></button>
+          </div>
+          <label class="field chat-search"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="vh">Search chats</span>
+            <input id="chatSearch" type="search" autocomplete="off" placeholder="Search chats" data-tip="Search chats" data-key="/">
+            <span class="kbd">/</span>
+          </label>
+          <div id="chatGroups" class="chips" hidden></div>
+        </header>
+        <div id="chatList" class="chat-list"></div>
+      </div>
+      <div id="chatConv" class="chat-conv"></div>
+      <div class="chats-empty" hidden>
+        <div class="empty-state"><strong>Bring your chats together</strong>Read and reply to Google Chat and Slack conversations alongside your mail.
+          <div class="acts"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="sideScrim" class="side-scrim"></div>
+  <aside class="side" id="sidebar" aria-label="Mailview">
+    <div class="side-head">
+      <div class="side-title">Mailview</div>
+      <button id="sideToggle" class="icon-btn desktop-only" aria-label="Collapse sidebar" data-tip="Collapse sidebar" data-tip-side="right" data-key="⌘\" aria-controls="sideNav" aria-expanded="true"><svg aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <button id="sideClose" class="icon-btn phone-only" aria-label="Close menu" data-tip="Close menu" data-key="Esc"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <button class="btn primary desktop-only" id="composeBtn" aria-label="Compose" data-tip="Compose" data-tip-side="right" data-key="c"><svg aria-hidden="true"><use href="#i-pen"/></svg><span class="nm">Compose</span><kbd class="kbd">c</kbd></button>
+    <div class="side-scroll" id="sideNav">
+      <nav class="modes" aria-label="Mail, Calendar and Chats">
+        <button class="mode-btn side-item" data-mode="mail" data-label="Mail" aria-label="Mail" aria-describedby="modeMailBadge" aria-current="true" data-tip="Mail" data-tip-side="right" data-key="⌘1"><svg aria-hidden="true"><use href="#i-mail"/></svg><span class="nm">Mail</span><span id="modeMailBadge" class="badge" hidden></span></button>
+        <button class="mode-btn side-item" data-mode="calendar" data-label="Calendar" aria-label="Calendar" aria-current="false" data-tip="Calendar" data-tip-side="right" data-key="⌘2"><svg aria-hidden="true"><use href="#i-cal"/></svg><span class="nm">Calendar</span></button>
+        <button class="mode-btn side-item" data-mode="chats" data-label="Chats" aria-label="Chats" aria-describedby="modeChatBadge" aria-current="false" data-tip="Chats" data-tip-side="right" data-key="⌘3"><svg aria-hidden="true"><use href="#i-chat"/></svg><span class="nm">Chats</span><span id="modeChatBadge" class="badge" hidden></span></button>
+        <button id="composeFab" class="btn primary phone-only" type="button" data-tip="Compose" data-key="c"><svg aria-hidden="true"><use href="#i-pen"/></svg>Compose</button>
+      </nav>
+      <nav id="phoneViews" class="side-list" aria-label="Views"></nav>
+      <h2 class="side-sec sec">Inboxes</h2>
+      <ul id="tabs" class="side-list"></ul>
+      <button id="addAccount" class="side-item side-add" data-tip="Add account" data-tip-side="right" aria-label="Add account"><svg aria-hidden="true"><use href="#i-plus"/></svg><span class="nm">Add account</span></button>
+      <h2 class="side-sec sec" hidden>Splits</h2>
+      <ul id="splits" class="side-list"></ul>
+      <div class="phone-only side-tools">
+        <button id="phoneSorter" class="side-item"><svg aria-hidden="true"><use href="#i-sorter"/></svg>Sorter</button>
+        <button id="phoneCommands" class="side-item" data-tip="Commands" data-key="⌘K"><svg aria-hidden="true"><use href="#i-command"/></svg>Commands</button>
+      </div>
+    </div>
+    <button id="phoneSettings" class="side-item phone-only"><svg aria-hidden="true"><use href="#i-gear"/></svg>Settings</button>
+    <footer class="side-foot desktop-only">
+      <div class="sync" role="status" tabindex="0" data-tip-side="right">
+        <svg aria-hidden="true"><use href="#i-clock"/></svg>
+        <span id="syncState">Waiting for sync</span>
+        <span id="status"></span>
+        <span id="offline" hidden>Offline. Changes wait.</span>
+      </div>
+      <div class="side-buttons">
+        <button class="icon-btn" id="settingsBtn" aria-label="Settings" data-tip="Settings" data-tip-side="right" data-key="⌘,"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+        <button class="icon-btn" id="helpBtn" aria-label="Shortcuts" data-tip="Shortcuts" data-tip-side="right" data-key="?"><svg aria-hidden="true"><use href="#i-help"/></svg></button>
+        <button class="icon-btn" id="commandsBtn" aria-label="Commands" data-tip="Commands" data-tip-side="right" data-key="⌘K"><svg aria-hidden="true"><use href="#i-command"/></svg></button>
+        <button class="icon-btn" id="agendaBtn" data-cal-rail aria-label="Agenda" data-tip="Agenda" data-tip-side="right" data-key="y" aria-pressed="false"><svg aria-hidden="true"><use href="#i-agenda"/></svg></button>
+      </div>
+    </footer>
+  </aside>
+
+  <section class="listcol" aria-label="Mail">
+    <header class="list-head">
+      <div class="crumb">
+        <button id="sideBtn" class="icon-btn phone-only" type="button" data-tip="Open menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><svg aria-hidden="true"><use href="#i-side-menu"/></svg></button>
+        <h2 class="list-title">
+          <span id="view">Inbox</span><svg class="phone-only" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          <span id="crumbAcct" hidden></span><span id="viewCount" class="ct" hidden></span>
+          <button class="phone-only" id="titleMenu" aria-label="Choose inbox" data-tip="Choose inbox" aria-haspopup="menu" aria-expanded="false"></button>
+        </h2>
+        <button id="selectMode" class="btn quiet phone-only" disabled hidden>Select</button>
+        <button id="undoCtl" class="icon-btn" type="button" data-tip="Undo" data-key="z" aria-label="Undo" hidden><svg aria-hidden="true"><use href="#i-undo"/></svg></button>
+        <button id="sorterBtn" class="btn quiet desktop-only" type="button" data-tip="Sorter" data-key="⇧S" aria-label="Sorter" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sorter"/></svg><span>Sorter</span></button>
+        <button id="searchBtn" class="icon-btn phone-only" type="button" data-tip="Search mail" data-key="/" aria-label="Search mail" aria-expanded="false" aria-controls="searchForm"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+      </div>
+      <div id="pickHeader" hidden>
+        <div class="pick-summary">
+          <button id="cancelPick" class="btn quiet" data-tip="Clear selection" data-key="Esc">Clear</button>
+          <strong id="pickedCount" aria-live="polite"></strong>
+          <button id="selectAll" class="btn quiet" data-tip="Select all" data-key="⌘A" disabled>Select all</button>
+        </div>
+        <div class="pick-tools desktop-only"></div>
+      </div>
+      <form id="searchForm" role="search">
+        <div class="search field">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="search" type="search" aria-label="Search mail" placeholder="Search mail" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <button id="clearSearch" class="icon-btn" type="button" aria-label="Clear search" data-tip="Clear search"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+          <kbd class="kbd">/</kbd>
+        </div>
+        <button id="cancelSearch" class="btn quiet phone-only" type="button">Cancel</button>
+      </form>
+      <div class="scope-line phone-only">
+        <button id="searchScope" class="btn quiet" aria-haspopup="menu" aria-expanded="false"><span>All inboxes</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <span id="scopeResults"></span>
+      </div>
+      <div id="qChips" class="chips q-chips" hidden></div>
+      <ul id="recent" class="menu recent" hidden></ul>
+      <div id="searchHint" class="hint" hidden>
+        <span></span>
+        <button id="searchGmail" class="btn phone-only" type="submit" form="searchForm" hidden>Search all of Gmail</button>
+      </div>
+      <div id="swipeGuide" class="phone-only hint" hidden>
+        Swipe right for Done, left to snooze.
+        <button id="dismissGuide" class="icon-btn" aria-label="Dismiss swipe tip" data-tip="Dismiss swipe tip"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="phone-only hint" role="status" id="phoneSync" hidden></div>
+    </header>
+    <div id="swipeHint" aria-hidden="true" hidden></div>
+    <ol id="list" class="list" role="list" aria-label="Conversations"></ol>
+    <div id="listLoading" hidden aria-hidden="true"></div>
+    <div id="empty" class="empty-state" role="status" hidden></div>
+  </section>
+
+  <section id="viewer" class="viewer">
+    <nav class="reader-bar" id="readerBar" aria-label="Conversation actions" hidden><span id="readerSelection" hidden></span></nav>
+    <nav class="phone-bar" id="phoneBar" aria-label="Conversations">
+      <button id="backBtn" class="btn quiet" type="button" aria-label="Back to the list" data-key="Esc"><svg aria-hidden="true"><use href="#i-chevron-left"/></svg><span>Back</span></button>
+      <span class="grow"></span>
+      <button id="prevThread" class="icon-btn" aria-label="Previous conversation" data-tip="Previous conversation" data-key="k"><svg aria-hidden="true"><use href="#i-chevron-up"/></svg></button>
+      <button id="nextThread" class="icon-btn" aria-label="Next conversation" data-tip="Next conversation" data-key="j"><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+    </nav>
+    <div id="thread" class="thread" role="region" aria-label="Conversation" tabindex="0"></div>
+    <section id="preview" class="preview" hidden aria-labelledby="pvName">
+      <div class="pv-bar"><span id="pvName" class="pv-name" dir="auto"></span>
+        <button id="pvDark" class="icon-btn" aria-label="Dark pages" aria-pressed="false" data-tip="Dark pages" data-key="D"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+        <button id="pvOpen" class="icon-btn" aria-label="Open in system viewer" data-tip="Open in system viewer"><svg aria-hidden="true"><use href="#i-ext"/></svg></button>
+        <button id="pvSave" class="icon-btn" aria-label="Save attachment" data-tip="Save attachment"><svg aria-hidden="true"><use href="#i-dl"/></svg></button>
+        <button id="pvClose" class="btn quiet" data-tip="Close" data-key="Esc"><svg aria-hidden="true"><use href="#i-x"/></svg>Close</button></div>
+      <div id="pvBody" class="pv-body"></div>
+    </section>
+    <section id="composer" class="composer" hidden aria-label="Compose">
+      <div id="cBody" class="c-body" slot="body" dir="auto" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Message" data-ph="Write your message" aria-placeholder="Write your message"></div>
+      <input type="file" id="cFile" multiple hidden>
+    </section>
+  </section>
+
+  <nav id="phoneActions" class="phone-only" aria-label="Conversation actions" hidden></nav>
+</div>
+
+<div id="announcements" class="vh" aria-live="polite" aria-atomic="true"></div>
+<div id="toast" class="toast" hidden></div>
+<div id="gHint" class="g-hint" hidden></div>
+<ul id="suggest" class="suggest menu" role="listbox" aria-label="Suggested addresses" hidden></ul>
+
+<div id="when" class="overlay sheet modal-bg" hidden>
+  <div class="dialog picker" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+    <div class="sheet-head"><strong id="wTitle">Snooze until</strong><button class="btn quiet" data-close data-tip="Close" data-key="Esc">Close</button></div>
+    <ol id="wList"></ol>
+    <form id="wForm">
+      <label class="label" for="wInput">Other time</label>
+      <div class="pick-line">
+        <input class="field" id="wInput" placeholder="3h, tomorrow 9am, Fri at noon" autocomplete="off" spellcheck="false" aria-describedby="wPreview">
+        <input class="field" id="wDate" type="datetime-local" aria-label="Date and time" aria-describedby="wPreview" hidden>
+        <button class="btn" id="wApply" disabled>Set</button>
+      </div>
+      <div class="pick-line"><output id="wPreview" class="hint" aria-live="polite"></output>
+        <button class="btn quiet" type="button" id="wPick"><svg aria-hidden="true"><use href="#i-cal"/></svg><span>Pick a date…</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="settings" class="overlay modal-bg" hidden>
+  <div class="dialog settings" role="dialog" aria-modal="true" aria-label="Settings">
+    <div class="set-index"><h2>Settings</h2><nav aria-label="Settings sections" id="settingsNav"></nav></div>
+    <div class="set-head">
+      <button class="btn quiet" id="settingsBack"><svg aria-hidden="true"><use href="#i-set-next"/></svg>Back</button>
+      <h2 id="settingsTitle" tabindex="-1">Settings</h2>
+      <button class="icon-btn" data-close aria-label="Close" data-tip="Close" data-key="Esc"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="set-content" role="region" aria-labelledby="settingsTitle">
+      <section data-page="appearance">
+        <div class="set-row"><div>Theme<small>System follows your device.</small></div>
+          <div class="seg theme-choices" data-pref="theme"><button data-v="night"><i></i>Night</button><button data-v="light"><i></i>Light</button><button data-v="system"><i></i>System</button></div>
+        </div>
+        <div class="set-row"><div>Account color<small>Sets the first account’s accent.</small></div><div class="swatches" id="accentSw"></div></div>
+        <div class="set-row"><div>Background<small>Choose a paper color for this theme.</small></div><div class="swatches" id="bgSw"></div></div>
+        <div class="set-row"><div>Density<small>Adjust the space between messages.</small></div>
+          <div class="seg" data-pref="density"><button data-v="compact">Compact</button><button data-v="comfortable">Comfortable</button></div>
+        </div>
+        <div class="set-row"><div>Mail in Night<small>Keep formatted mail on a light page.</small></div>
+          <div class="seg" data-pref="mailDark"><button data-v="auto">Dark when plain</button><button data-v="off">Always light</button></div>
+        </div>
+      </section>
+      <section data-page="reading" hidden>
+        <div class="set-row"><div>Remote images<small>Hide images to block tracking pixels.</small></div>
+          <div class="seg" data-pref="images"><button data-v="block">Hide</button><button data-v="load">Load</button></div>
+        </div>
+        <div class="set-row wide"><div>Allowed senders<small>Always load images from these addresses.</small></div><div class="chips" id="imgAllow"></div></div>
+        <div class="set-row"><div>Spelling and grammar<small>Check as you type instead of using system underlines.</small></div>
+          <div class="seg" data-pref="grammar"><button data-v="on">On</button><button data-v="off">Off</button></div>
+        </div>
+      </section>
+      <section data-page="mail" hidden>
+        <div class="set-row"><label for="setWait">Waiting<small>Days without a reply before mail appears in Waiting.</small></label><input id="setWait" class="field" type="number" min="0" max="60"></div>
+        <div class="set-row"><label for="setSplits">Splits<small>Separate Gmail labels with commas. Clear for defaults.</small></label><input id="setSplits" class="field" placeholder="Receipts, News"></div>
+        <div class="set-row wide"><div>Hidden accounts<small>Hide from All inboxes, badges and alerts except VIPs. Search still finds them.</small></div><div id="setHide"></div></div>
+        <div class="set-row wide"><div>Blocked senders<small>Mail from these addresses goes to Trash.</small></div><div id="setBlocked" class="chips"></div></div>
+        <div class="set-row wide"><label for="setSigFrom">Reply signature<small>Use HTML for replies and forwards. Clear to use your Gmail signature.</small></label>
+          <div class="set-sig"><select class="field" id="setSigFrom"></select><textarea class="field" id="setSig" rows="3" aria-label="Signature HTML" placeholder="&lt;div&gt;Your name&lt;/div&gt;"></textarea><button id="setSigSave" class="btn">Save signature</button></div>
+        </div>
+      </section>
+      <section data-page="notifications" hidden>
+        <div class="set-row"><div>Notify me about<small>Off also silences watched conversations.</small></div>
+          <div class="seg" data-conf="notify"><button data-v="vip">VIPs only</button><button data-v="all">All new mail</button><button data-v="off">Off</button></div>
+        </div>
+        <div class="set-row wide"><label for="setVipAdd">VIPs<small>Get alerts for mail from these addresses.</small></label><div id="setVip" class="chips"></div>
+          <form class="pick-line" id="vipForm"><input type="email" id="setVipAdd" class="field" placeholder="Email address" required><button class="btn">Add</button></form>
+        </div>
+        <div class="set-row"><div>Launch at login<small>Start Mailview when you sign in to your computer.</small></div>
+          <div class="seg" data-conf="autostart"><button data-v="true">On</button><button data-v="false">Off</button></div>
+        </div>
+      </section>
+      <section data-page="accounts" hidden>
+        <div class="set-row"><div>Google accounts<small id="accessHint">Turn on access by signing in again in your browser.</small></div><button class="btn" id="settingsAdd">Add account</button></div>
+        <div id="setCal"><div id="setChat"></div></div>
+      </section>
+      <section data-page="sorting" id="setSort" hidden>
+        <div class="set-row"><div>Sorting<small>Label or archive mail automatically. Never delete it.</small></div><div class="seg" data-sort="enabled"><button data-v="true">On</button><button data-v="false">Off</button></div></div>
+        <div class="set-row"><div>Sort on this Mac<small>Both switches must be on to sort incoming mail here.</small></div><div class="seg" data-sort="host"><button data-v="true">On</button><button data-v="false">Off</button></div></div>
+        <div class="set-row"><div>Model<small>Sort messages that rules skip.</small></div><div class="seg" data-sort="backend"><button data-v="off">Off</button><button data-v="pi">pi</button><button data-v="claude">Claude</button></div></div>
+        <div class="set-row"><label for="setSortModel">Model ID<small>Use provider/model for pi or a name like haiku for Claude.</small></label><input id="setSortModel" class="field" spellcheck="false"></div>
+        <div class="set-row wide"><div>Accounts<small>Choose how each inbox is sorted.</small></div><div id="setSortAccts"></div></div>
+        <div class="set-row wide"><div>Sort now<small>Review proposed changes before applying them.</small></div><div class="sort-now"><button id="sortPreview" class="btn">Sort inbox now</button><button id="sortUndo" class="btn">Undo last sort</button></div>
+          <div id="sortPreviewList"></div>
+        </div>
+      </section>
+      <section data-page="people" hidden>
+        <div class="set-row wide"><label for="setVault">Notes folder<small>Show matching Markdown notes in the person panel.</small></label><input id="setVault" class="field" placeholder="~/Notes/People"></div>
+      </section>
+      <section data-page="slack" hidden>
+        <div class="set-row wide"><div>Slack workspaces<small>Connect with your app’s User OAuth Token. Mailview stores it in the keychain.</small></div><div id="setSlack" class="set-cal"></div></div>
+      </section>
+      <section data-page="devices" hidden>
+        <div class="set-row wide"><div>Paired devices<small id="devHint">Pair over your tailnet. Your mail and Google sign-ins stay on this computer.</small></div><div id="setDevices" class="set-cal"></div></div>
+      </section>
+      <section data-page="agents" hidden>
+        <div class="set-row wide"><div>Connect Claude with MCP<small>Run once in a terminal. Claude can read, sort, snooze and draft, but cannot send.</small></div>
+          <div class="mcp-row"><code id="mcpCmd"></code><button id="mcpCopy" class="btn" disabled>Copy</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="labels" class="overlay sheet modal-bg" hidden>
+  <div class="dialog picker" role="dialog" aria-modal="true" aria-labelledby="lTitle">
+    <div class="sheet-head"><strong id="lTitle">Labels</strong><button class="btn quiet" data-close data-tip="Close" data-key="Esc">Close</button></div>
+    <div class="pick-search"><label for="lInput" class="label">Search or create a label</label><input class="field" id="lInput" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="lList" autocomplete="off" spellcheck="false"></div>
+    <ol id="lList" role="listbox" aria-labelledby="lTitle" aria-multiselectable="true"></ol>
+  </div>
+</div>
+
+<div id="help" class="overlay help modal-bg" hidden>
+  <div class="dialog help-box" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="panel-head"><h2 id="helpTitle" class="panel-title">Keyboard shortcuts</h2>
+      <button class="icon-btn" data-close aria-label="Close" data-tip="Close" data-key="Esc"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="pick-search"><label class="label" for="helpInput">Find a shortcut</label><input class="field" id="helpInput" autocomplete="off" spellcheck="false"></div>
+    <div id="helpResults" tabindex="0" role="region" aria-label="Shortcuts"></div>
+  </div>
+</div>
+<div id="mv-react" style="position:fixed;inset:0;z-index:90;pointer-events:none"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

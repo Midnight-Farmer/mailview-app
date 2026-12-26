@@ -1,0 +1,49 @@
+[package]
+name = "mailview"
+version = "0.2.0"
+edition = "2021"
+description = "Local Gmail multi-inbox"
+
+[features]
+testkit = []
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+libc = "0.2"
+base64 = "0.22"
+rand = "0.8"
+sha2 = "0.10"
+urlencoding = "2"
+futures = "0.3"
+regex = "1"
+tauri-plugin-notification = "2"
+# Offline English spelling and grammar (Harper). Pinned: 3.2.0 was published 2026-11-13.
+# concurrent: LintGroup must be Send so one linter can live behind a Mutex.
+# thesaurus is off: the curated dictionary and LintGroup::new_curated do not need it.
+harper-core = { version = "=3.2.0", default-features = false, features = ["concurrent"] }
+# Tailnet access (remote.rs): HTTP on 127.0.0.1 only; Tailscale Serve adds HTTPS.
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "json"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+flate2 = "1"
+
+# Tauri brings both already. Only for a menu key that it cannot write (zoom.rs).
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSMenu", "NSMenuItem", "NSEvent"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3", features = ["sync-secret-service", "crypto-rust"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

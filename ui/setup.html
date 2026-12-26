@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connect Mailview to Google</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="css/welcome.css">
+</head>
+<body class="setup-page">
+<main class="setup">
+  <h1>Connect <span class="welcome-brand">Mailview</span> to Google</h1>
+  <p>Mailview uses your own Google sign-in key, called a client. This computer connects directly to Google, with nobody in between.</p>
+  <ol>
+    <li><div class="setup-row">
+      <div><strong>Create a project</strong>
+        <p>In Google Cloud Console, choose <b>New project</b>. Name it Mailview, click <b>Create</b>, then select the project.</p>
+      </div>
+      <a class="btn" href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener noreferrer">New project</a>
+    </div></li>
+    <li><div class="setup-row">
+      <div><strong>Turn on the Gmail API</strong>
+        <p>In <b>APIs &amp; Services</b>, open <b>Library</b>, select <b>Gmail API</b> and click <b>Enable</b>. Google Calendar, Google Chat and People APIs are optional.</p>
+      </div>
+      <a class="btn" href="https://console.cloud.google.com/apis/library/gmail.googleapis.com" target="_blank" rel="noopener noreferrer">Gmail API</a>
+    </div></li>
+    <li><div class="setup-row">
+      <div><strong>Set up the consent screen</strong>
+        <p>In <b>Google Auth Platform</b>, click <b>Get started</b>. Enter Mailview and your email, choose <b>External</b> and finish setup. Under <b>Audience</b>, add each Gmail address to <b>Test users</b>.</p>
+      </div>
+      <div class="setup-links">
+        <a class="btn" href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener noreferrer">Auth platform</a>
+        <a class="btn" href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener noreferrer">Audience</a>
+      </div>
+    </div></li>
+    <li><div class="setup-row">
+      <div><strong>Create a Desktop app client</strong>
+        <p>Under <b>Clients</b>, click <b>Create client</b>. Choose <b>Desktop app</b> and click <b>Create</b>. Copy both values before closing the window.</p>
+      </div>
+      <a class="btn" href="https://console.cloud.google.com/auth/clients/create" target="_blank" rel="noopener noreferrer">Create client</a>
+    </div></li>
+  </ol>
+  <p id="linkError" role="alert"></p>
+  <form id="clientForm" autocomplete="off" novalidate>
+    <label class="label" for="clientId">Client ID</label>
+    <input class="field" id="clientId" spellcheck="false" autocapitalize="off" required aria-describedby="idError">
+    <p id="idError" role="alert"></p>
+    <label class="label" for="clientSecret">Client secret</label>
+    <div class="setup-secret">
+      <input class="field" id="clientSecret" type="password" spellcheck="false" autocapitalize="off" autocomplete="off" required aria-describedby="secretError keychainNote">
+      <button class="btn" id="reveal" type="button" aria-controls="clientSecret" aria-pressed="false">Show</button>
+    </div>
+    <p id="secretError" role="alert"></p>
+    <p class="hint" id="keychainNote">Mailview saves the secret in your system keychain.</p>
+    <p id="err" role="alert"></p>
+    <div class="setup-actions">
+      <button class="btn primary" type="submit">Continue</button>
+      <button class="btn quiet" type="button" id="back" hidden>Back to sign-in</button>
+    </div>
+  </form>
+  <p class="hint">Already use <code>gog</code>? Mailview finds its external client automatically.</p>
+  <details>
+    <summary>Do it in the terminal instead</summary>
+    <p>Mailview signs in with a Google OAuth client (Desktop app type, Gmail API on). It looks for one in this order:</p>
+    <ol>
+      <li><code>MAILVIEW_CLIENT_ID</code> or <code>clientId</code> in <code>~/.config/mailview/config.json</code>, with the secret in the system keyring under service <code>mailview</code>, account <code>client-secret</code>.</li>
+      <li>The <code>gog</code> CLI’s external client, if <code>gog</code> is set up on this computer.</li>
+    </ol>
+    <p>On macOS, use Keychain Access to add a password item with the name <code>mailview</code> and account <code>client-secret</code>.</p>
+    <p>On Linux, run this in a terminal. It asks for the secret so nothing goes into shell history.</p>
+    <pre>secret-tool store --label="Mailview client secret" service mailview username client-secret</pre>
+    <p>Then add your client ID to <code>~/.config/mailview/config.json</code>, keeping any existing settings:</p>
+    <pre>{ "clientId": "1234-abc.apps.googleusercontent.com" }</pre>
+    <p>Choose <b>Stop Mailview completely</b>, open Mailview again and choose <b>Add your Gmail account</b>.</p>
+  </details>
+</main>
+<script src="setup.js"></script>
+<script type="module" src="zoom.js"></script>
+</body>
+</html>

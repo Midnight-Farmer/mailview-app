@@ -1,0 +1,20 @@
+#!/bin/zsh
+# The `mailview` command on PATH.
+#   mailview            open the app
+#   mailview build      rebuild and install the app (this wrapper only)
+#   mailview <command>  run a command in the installed app: `mailview help` lists them
+DIR="${0:A:h:h}"
+export PATH="/opt/homebrew/bin:$HOME/.cargo/bin:$PATH"
+if [[ "$(uname)" == "Darwin" ]]; then BIN="$HOME/Applications/Mailview.app/Contents/MacOS/mailview"
+else BIN="$DIR/src-tauri/target/release/mailview"; fi
+case "$1" in
+  "")
+    if [[ "$(uname)" == "Darwin" ]]; then open -a "$HOME/Applications/Mailview.app"
+    else "$BIN" >/dev/null 2>&1 & disown; fi ;;
+  build)
+    [[ "$(uname)" == "Darwin" ]] || { echo "mailview build requires macOS." >&2; exit 1; }
+    exec zsh "$DIR/scripts/install.sh" ;;
+  *)
+    [[ -x "$BIN" ]] || { echo "Mailview is not installed. Run: mailview build" >&2; exit 1; }
+    exec "$BIN" "$@" ;;
+esac

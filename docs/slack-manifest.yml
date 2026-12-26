@@ -1,0 +1,29 @@
+# Slack app for Mailview. Create it at https://api.slack.com/apps → Create New App →
+# From a manifest → pick the workspace → paste this file. Then Install to Workspace and
+# copy the User OAuth Token (xoxp-…) into Mailview → Settings → Slack.
+# User scopes only: Mailview acts as you. It has no bot user and no event URL.
+display_information:
+  name: Mailview
+  description: Read and answer your Slack chats in Mailview on your Mac.
+oauth_config:
+  scopes:
+    user:
+      - channels:history
+      - channels:read
+      - channels:write
+      - groups:history
+      - groups:read
+      - groups:write
+      - im:history
+      - im:read
+      - im:write
+      - mpim:history
+      - mpim:read
+      - mpim:write
+      - users:read
+      - users:read.email
+      - chat:write
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

@@ -1,0 +1,174 @@
+/* The same grid holds Mail, Calendar and Chats. Only the mail panes share column 2 onward. */
+.app {
+  --side-width: 224px;
+  display: grid;
+  grid-template-columns: var(--side-width) clamp(340px, 30vw, 420px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%; overflow: hidden;
+}
+.side-compact .app { --side-width: 56px; }
+.side { grid-area: 1 / 1; }
+.listcol { grid-area: 1 / 2; }
+.viewer { grid-area: 1 / 3; }
+:is(.chat-mode, .cal-mode) .app :is(.listcol, .viewer) { display: none; }
+.side-scrim { display: none; }
+/* One top heading: the subject of the open conversation, else the app. */
+body:not(.chat-mode, .cal-mode) .app:has(#thread h1):not(:has(#composer:not([hidden], .compact-reply))) #appName { display: none; }
+.dot { display: inline-block; width: 8px; height: 8px; flex: none; }
+
+/* Sidebar */
+.side {
+  display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  background: var(--side); border-right: 1px solid var(--border); font-size: 14px;
+}
+.side-head { display: flex; flex: none; align-items: center; justify-content: space-between; padding: 8px 12px 8px 20px; }
+.side-title { font: 500 18px/1.15 var(--serif); }
+.side svg { width: 18px; height: 18px; }
+.side #sideToggle { background: none; color: var(--muted-fg); }
+.side #sideToggle:hover { background: var(--hover); color: var(--fg); }
+#composeBtn { margin: 0 12px 12px; justify-content: flex-start; padding-inline: 8px; gap: 10px; }
+#composeBtn .kbd { margin-left: auto; }
+body:not(.chat-mode, .cal-mode) .app:has(#qr.filled #qrSend.primary) #composeBtn {
+  background: none; border-color: var(--edge); color: var(--fg); font-weight: 500;
+}
+body:not(.chat-mode, .cal-mode) .app:has(#qr.filled #qrSend.primary) #composeBtn:hover { background: var(--hover); }
+.side-scroll { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; padding: 0 8px 12px; }
+.side-sec { margin: 16px 12px 4px; }
+.side-list { list-style: none; margin: 0; padding: 0; }
+.side-item {
+  position: relative; display: flex; align-items: center; text-align: start;
+  gap: 10px; width: 100%; min-width: 0; height: 32px; padding-inline: 12px;
+  transition: background-color var(--fast), color var(--fast);
+}
+.side-item:focus-visible, .account-menu:focus-visible { outline-offset: -2px; }
+.side-item .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-item svg, .side-add, #moreViews, .account-row.hid .nm { color: var(--muted-fg); }
+.side-item .dot { margin-inline: 5px; }
+.side-item .ct, .side-item .badge { margin-left: auto; font: 11px/1.4 var(--mono); color: var(--muted-fg); }
+.side-item:hover { background: var(--hover); color: var(--fg); }
+.side-item:active, .side-item[aria-current=true] { background: var(--selected); }
+.side-item[aria-current=true] { font-weight: 600; }
+/* One place is marked at a time: the view while you are in Mail, otherwise Calendar or Chats. */
+@media (min-width: 761px) {
+  body:not(.chat-mode, .cal-mode) .mode-btn[aria-current=true]:not(:hover), body:is(.chat-mode, .cal-mode) .side-item:not(.mode-btn, :hover)[aria-current=true] { background: none; }
+  body:is(.chat-mode, .cal-mode) .side-item:not(.mode-btn)[aria-current=true] { font-weight: 400; }
+  body:not(.chat-mode, .cal-mode) #modeMailBadge { display: none; }
+}
+.side-item[aria-current=true] :is(svg, .badge, .ct), .side-item:hover svg { color: var(--fg); }
+#phoneViews { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; }
+#moreViews[aria-expanded=true] svg { transform: rotate(180deg); }
+.account-row { position: relative; }
+.account-menu { position: absolute; right: 0; top: 0; opacity: 0; }
+.account-row:is(:hover, :focus-within) .account-menu, .account-menu[aria-expanded=true] { opacity: 1; }
+/* ⌘+ in a low window: the whole sidebar scrolls, else its last buttons are out of reach. */
+@media (min-width: 761px) and (max-height: 420px) { .side { overflow-y: auto; } .side-scroll { flex: none; } }
+.side-foot { flex: none; border-top: 1px solid var(--border); padding: 8px 12px; }
+.side-buttons { display: flex; align-items: center; gap: 4px; }
+.side-buttons #agendaBtn { margin-left: auto; }
+.sync { margin: 0 8px 4px; font-size: 12px; line-height: 1.4; color: var(--muted-fg); max-height: 24vh; overflow: auto; overflow-wrap: anywhere; }
+.sync.trouble { color: var(--warn); }
+.sync svg { display: none; }
+.remote #addAccount { display: none; }
+
+@media (min-width: 761px) {
+  .phone-only, #phoneViews:not(.expanded) .extra-view:not([aria-current=true]) { display: none; }
+  body:not(.side-compact) .account-row:has(.account-menu):is(:hover, :focus-within, :has([aria-expanded=true])) .side-item { padding-right: 36px; }
+  body:not(.side-compact) .account-row:has(.account-menu):is(:hover, :focus-within, :has([aria-expanded=true])) .ct { display: none; }
+}
+
+/* Compact sidebar. The disclosure opens a drawer at medium widths, not a narrower reader. */
+.side-compact .side :is(.nm, .kbd, .side-title, .account-menu, .hid .side-item svg) { display: none; }
+.side-compact .side-head { justify-content: center; padding-inline: 0; }
+.side-compact #composeBtn { padding: 0; width: 36px; align-self: center; justify-content: center; }
+.side-compact .side-scroll { padding-inline: 4px; scrollbar-width: none; }
+.side-compact .side-item { height: 40px; padding: 0; justify-content: center; }
+.side-compact .side-item .dot { width: 12px; height: 12px; }
+.side-compact .side-sec { height: 1px; overflow: hidden; margin: 8px 4px; background: var(--border); }
+.side-compact .side-item :is(.ct, .badge), .app > .modes .badge {
+  position: absolute; top: 0; right: 0; min-width: 15px; padding-inline: 2px; text-align: center;
+  background: var(--fg); color: var(--bg); font: 10px/15px var(--mono); outline: 1px solid var(--side);
+}
+.side-compact .side-foot { padding: 8px 0; }
+.side-compact .side-buttons { flex-direction: column; }
+.side-compact .side-buttons #agendaBtn { margin: 0; }
+.side-compact .sync { display: grid; place-items: center; height: 24px; }
+.side-compact .sync span { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
+.side-compact .sync svg { display: block; }
+.side-compact .sync.busy svg { animation: checking 1s linear infinite; }
+@keyframes checking { to { transform: rotate(360deg); } }
+
+@media (min-width: 761px) and (pointer: coarse) {
+  .side :is(.side-item, .btn, .icon-btn) { min-width: 44px; min-height: 44px; }
+  .account-menu { opacity: 1; }
+  body:not(.side-compact) .account-row:has(.account-menu) .side-item { padding-right: 44px; }
+}
+@media (max-width: 1099px) {
+  .app { --side-width: 56px; }
+  .side-open .side { position: fixed; inset: 0 auto 0 0; z-index: 45; width: 224px; box-shadow: var(--shadow); }
+  .side-open .side-scrim { display: block; position: fixed; inset: 0; z-index: 44; background: var(--scrim); }
+}
+@media (max-width: 760px) {
+  .app {
+    position: fixed; inset-inline: 0; top: var(--app-y, 0px); height: var(--app-h, 100dvh);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .app .desktop-only, .app #addAccount { display: none; }
+  .listcol, .viewer { grid-area: 1 / 1; }
+  .side { display: none; }
+  .side-open .side {
+    display: flex; top: var(--app-y, 0px); bottom: auto; height: var(--app-h, 100dvh);
+    width: min(330px, calc(100vw - 44px)); padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
+    animation: drawer-in var(--slow) var(--ease);
+  }
+  @keyframes drawer-in { from { transform: translateX(-100%); } }
+  .side-head { padding-block: 4px; border-bottom: 1px solid var(--border); }
+  .side-scroll { padding-bottom: 16px; touch-action: pan-y; }
+  #phoneViews { margin: 0; padding-top: 4px; border: none; }
+  .side .side-item { height: 48px; font-size: 16px; gap: 12px; }
+  .side svg { width: 20px; height: 20px; }
+  .side-item .dot { margin-inline: 6px; }
+  .side-tools { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 8px; }
+  #phoneSettings { flex: none; padding-inline: 20px; border-top: 1px solid var(--border); }
+  .side .account-row .account-menu { display: none; }
+
+  .app > .modes {
+    grid-area: 2 / 1; display: flex; align-items: stretch;
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); background: var(--side);
+  }
+  .modes .mode-btn {
+    flex: 1; flex-direction: column; height: 52px; padding: 4px 0; gap: 2px; justify-content: center;
+    font: 500 11px/14px var(--sans); color: var(--muted-fg); background: none;
+  }
+  .modes .mode-btn svg { width: 24px; height: 24px; color: inherit; }
+  .modes .mode-btn[aria-current=true] { color: var(--fg); font-weight: 600; }
+  .modes .mode-btn[aria-current=true] svg { fill: var(--fg); stroke: var(--side); }
+  .modes .mode-btn:active { background: var(--hover); }
+  .app > .modes .badge { top: 0; left: calc(50% + 7px); right: auto; font: 11px/16px var(--mono); min-width: 16px; }
+  #composeFab { flex-direction: column; width: 56px; height: 52px; padding: 0; gap: 2px; font: 600 11px/14px var(--sans); }
+  #composeFab svg { width: 24px; height: 24px; }
+  :is(.chat-mode, .cal-mode) #composeFab { display: none; }
+  /* The toast is fixed to the viewport, unlike the app above the keyboard.
+     The measured editor heights already include their safe-area padding. */
+  body {
+    --toast-foot: 60px;
+    --toast-bottom: calc(100dvh - var(--app-h, 100dvh) - var(--app-y, 0px) + var(--toast-foot) + 12px);
+  }
+  body.kb { --toast-foot: 0px; }
+  body.reading:has(#qr:is(.filled, :focus-within)) { --toast-foot: 136px; }
+  body.reading.kb:has(#qr:is(.filled, :focus-within)) { --toast-foot: 77px; }
+  body.chat-mode:has(#chatBody.open) { --toast-foot: max(61px, var(--chat-foot, 61px) - env(safe-area-inset-bottom)); }
+  body:has(#composer:not([hidden])) { --toast-foot: max(52px, var(--compose-foot, 52px) - env(safe-area-inset-bottom)); }
+  [data-pull]::before { content: attr(data-pull); position: absolute; text-align: center; font-size: 13px; color: var(--muted-fg); width: 100%; height: 48px; line-height: 48px; pointer-events: none; }
+
+  /* The list stays mounted at its scroll position while a thread is open. */
+  body:not(.reading) .viewer { display: none; }
+  body.reading .listcol { visibility: hidden; }
+  body:not(.reading, .chat-mode, .cal-mode) .app:has(#composer:not([hidden]), #preview:not([hidden])) .viewer { display: flex; }
+  .app:has(#composer:not([hidden]), #preview:not([hidden])) .listcol { visibility: hidden; }
+  .viewer:has(#composer:not([hidden])) .thread { display: none; }
+  body:not(.chat-mode, .cal-mode) .app:has(#thread h1):has(#composer:not([hidden])) #appName { display: block; }
+  body:not(.chat-mode, .cal-mode):is(.picking, .reading) .modes,
+  body:not(.chat-mode, .cal-mode) .app:has(#composer:not([hidden]), #preview:not([hidden])) .modes,
+  body.kb .app > .modes { display: none; }
+}

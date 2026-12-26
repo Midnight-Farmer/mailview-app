@@ -1,0 +1,57 @@
+/* The three right panels occupy the same place, never stack. */
+.person, .sorter, .agenda {
+  position: fixed; inset: 0 0 0 auto; width: 340px; z-index: 7;
+  display: flex; flex-direction: column; min-height: 0;
+  background: var(--bg); border-left: 1px solid var(--border);
+}
+.panel-scrim { display: none; }
+:is(.chat-mode, .cal-mode) :is(.person, .sorter, .agenda, .panel-scrim) { display: none; }
+.panel-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 20px 24px; overflow-wrap: anywhere; }
+/* Room for the mail beside the panel: the list gives some up. */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  body.sorter-open .app, .app:has(> .viewer:is(.with-person, .with-agenda)) { grid-template-columns: var(--side-width) 304px minmax(0, 1fr); }
+  :is(body.sorter-open .viewer, .viewer:is(.with-person, .with-agenda)) .thread { padding-inline: 20px; }
+}
+@media (min-width: 1200px) {
+  .viewer.with-person, .viewer.with-agenda, body.sorter-open .viewer { margin-right: 340px; }
+}
+@media (min-width: 761px) and (max-width: 1199px) {
+  .person, .sorter, .agenda { box-shadow: var(--shadow); }
+}
+@media (max-width: 760px) {
+  .panel-scrim { display: block; position: fixed; inset: 0; z-index: 49; background: var(--scrim); }
+  .person, .sorter, .agenda {
+    inset: auto 0 calc(100% - var(--app-y, 0px) - var(--app-h, 100dvh)); width: auto; z-index: 50;
+    height: min(calc(var(--app-h, 100dvh) * .9), calc(var(--app-h, 100dvh) - env(safe-area-inset-top)));
+    background: var(--raised); border-left: 0; border-top: 1px solid var(--border); box-shadow: var(--shadow);
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); font-size: 16px;
+    animation: sheet-up var(--slow) var(--ease); transition: transform var(--mid) var(--ease);
+  }
+  .panel-head .panel-title { font-size: 16px; }
+  .panel-scroll { padding-top: 12px; }
+}
+
+.ps-address { display: flex; align-items: center; gap: 8px; }
+.ps-address .av { width: 48px; height: 48px; font-size: 16px; margin-right: 4px; }
+.ps-address [dir], .ps-notes { user-select: text; -webkit-user-select: text; }
+.ps-address [dir] { flex: 1; min-width: 0; }
+.ps-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
+#psVip[aria-pressed="true"] svg { fill: currentColor; }
+.ps-notes { padding: 0 0 12px; border-bottom: 1px solid var(--border); }
+.ps-notes p { margin: 8px 0; white-space: pre-line; }
+.ps-notes .hint { font-size: 13px; }
+#psVault { margin-inline-start: -10px; }
+.person .panel-sec { flex-wrap: wrap; gap: 4px; }
+.person .panel-sec span { font-weight: 400; }
+.ps-list { list-style: none; margin: 0 -20px; padding: 0; }
+.ps-list li + li { border-top: 1px solid var(--border); }
+.ps-list button { display: flex; align-items: center; gap: 12px; padding: 8px 20px; width: 100%; min-height: 40px; text-align: left; }
+.ps-list .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ps-list time { color: var(--muted-fg); font: 11px var(--mono); }
+.ps-list button:is(:hover, :focus-visible) { background: var(--hover); outline-offset: -2px; }
+.ps-list button:active { background: var(--selected); }
+.person .skel { width: 80%; margin: 12px 0; }
+.person .skel + .skel { width: 45%; }
+@media (pointer: coarse), (max-width: 760px) {
+  :is(.person, .sorter, .agenda) :is(button, .field) { min-height: 44px; min-width: 44px; }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Mailview: pair this device</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mailview">
+<meta name="theme-color" content="#1E1D1B">
+<link rel="stylesheet" href="/app.css">
+<style>
+  body { position: fixed; inset: var(--app-y, 0px) 0 auto; height: var(--app-h, 100dvh); overflow: auto; display: flex;
+    padding: calc(32px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    user-select: text; -webkit-user-select: text; }
+  .pair { width: min(100%, 380px); margin: auto; }
+  h1 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+  /* The bundled serif isn't public until the device is paired. */
+  .brand { font: 500 18px/1.15 ui-serif, Georgia, serif; }
+  p { margin: 8px 0 0; color: var(--muted-fg); }
+  strong { font-weight: 600; color: var(--fg); }
+  .label { display: block; margin: 20px 0 4px; }
+  .field, .pair .btn { min-height: 44px; width: 100%; font-size: 16px; }
+  .pair .btn { margin-top: 20px; }
+  .digits { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; height: 52px; overflow: hidden; container-type: inline-size; }
+  .digits span { border: 1px solid var(--input); }
+  .digits:focus-within span { border-color: var(--ring); box-shadow: inset 0 0 0 1px var(--ring); }
+  .digits:has([aria-invalid=true]) span { border-color: var(--danger); }
+  /* Center each character in a box. Leave room for the last letter-space so typing never scrolls the input. */
+  #code { --step: calc((100cqi + 8px) / 6); position: absolute; inset: 0 auto 0 0; width: calc(100% + var(--step));
+    font: 500 22px/1 var(--mono); font-size: 22px !important; letter-spacing: calc(var(--step) - 1ch);
+    padding: 0 0 0 calc((var(--step) - 8px - 1ch) / 2); border: 0; outline: none; background: transparent; }
+  #msg { color: var(--danger); font-size: 14px; }
+  #msg:empty { margin: 0; }
+  #pwaHint { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--border); display: flex; align-items: flex-start; gap: 12px; font-size: 14px; }
+  #pwaHint svg { width: 20px; height: 20px; color: var(--fg); }
+  @media (max-width: 760px) { body { font-size: 16px; } }
+</style>
+</head>
+<body>
+<main class="pair">
+  <h1>Pair with <span class="brand">Mailview</span> on <span id="host">your Mac</span></h1>
+  <p>Your mail stays on the Mac. This device only displays it.</p>
+  <form id="pairForm" novalidate>
+    <label class="label" for="code">Six-digit code</label>
+    <div class="digits">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required aria-describedby="msg findCode" spellcheck="false">
+    </div>
+    <p id="msg" role="alert"></p>
+    <p id="findCode">On the Mac, open Mailview settings. Under <strong>Devices</strong>, choose <strong>Pair a device</strong>. The code works once, for five minutes.</p>
+    <label class="label" for="name">Name for this device</label>
+    <input class="field" id="name" autocomplete="off" maxlength="40" placeholder="Phone or laptop">
+    <button class="btn primary" type="submit">Pair</button>
+  </form>
+  <p class="hint">In a terminal on the Mac, use <code>mailview pair</code>.</p>
+  <p id="pwaHint" hidden>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+    <span>Want an app icon? Before pairing, choose <strong id="share">Share</strong>, then <strong>Add to Home Screen</strong>. Open Mailview from there to pair.</span>
+  </p>
+</main>
+<script src="/pair.js"></script>
+</body>
+</html>
